@@ -77,7 +77,7 @@ function wavePath(y0,amp,freq,ph){let d=`M0 ${H} L0 ${y0}`;for(let x=0;x<=W;x+=3
 let S=null;
 window.setScene=function(cfg){
   const P=Object.assign({},cfg.pal);P.dark=P.bg1;
-  S={P:P,icon:cfg.icon,secondary:cfg.secondary||[],motion:cfg.motion,duration:cfg.duration,lines:wrap(cfg.headline||"",13)};
+  S={P:P,icon:cfg.icon,svg:cfg.svg||"",secondary:cfg.secondary||[],motion:cfg.motion,duration:cfg.duration,lines:wrap(cfg.headline||"",14)};
   $("bg0").setAttribute("stop-color",P.bg1);$("bg1").setAttribute("stop-color",P.bg2);
   const r=rng(cfg.seed);
   S.shapes=[];for(let i=0;i<16;i++)S.shapes.push({k:Math.floor(r()*5),x:r()*W,y:r()*1500,s:30+r()*110,rot:r()*360,spin:(r()-.5)*30,ph:r()*6.28,amp:10+r()*30,c:["a1","a2","a3","light"][Math.floor(r()*4)],op:.07+r()*.09});
@@ -100,7 +100,8 @@ window.renderFrame=function(t,p){
   $("waves").innerHTML=`<path d="${wavePath(1720,18,0.006,t*0.8)}" fill="${mix(P.bg1,'#000000',0.35)}"/><path d="${wavePath(1790,14,0.008,t*1.1+2)}" fill="${mix(P.bg2,'#000000',0.45)}"/>`;
   const pop=easeOutBack(clamp(t/0.7,0,1)),bob=Math.sin(t*1.6)*14,rot=Math.sin(t*0.9)*3;
   const iconFn=ICONS[S.icon]||ICONS.question;
-  $("hero").innerHTML=`<circle cx="540" cy="820" r="${380*pop}" fill="${P.light}" opacity=".07"/><circle cx="540" cy="820" r="${290*pop}" fill="${P.light}" opacity=".08"/><g transform="translate(540 ${820+bob}) rotate(${rot}) scale(${3.0*Math.max(pop,0.001)})">${iconFn(t,P)}</g>`;
+  const art=S.svg&&S.svg.length>20?S.svg:`<g transform="scale(2.8)">${iconFn(t,P)}</g>`;
+  $("hero").innerHTML=`<circle cx="540" cy="800" r="${390*pop}" fill="${P.light}" opacity=".06"/><circle cx="540" cy="800" r="${280*pop}" fill="${P.a2}" opacity=".08"/><g transform="translate(540 ${800+bob}) rotate(${rot}) scale(${Math.max(pop,0.001)})">${art}</g>`;
   let orb='';
   S.secondary.slice(0,2).forEach((name,k)=>{
     const fn=ICONS[name];if(!fn)return;
@@ -187,7 +188,7 @@ def main() -> None:
                 n_frames = max(1, f1 - f0)
                 cfg = {
                     "pal": PALETTES[scene["palette"]],
-                    "icon": scene["icon"],
+                    "icon": scene["icon"], "svg": scene.get("svg_layers", ""),
                     "secondary": scene.get("secondary_icons", []),
                     "motion": scene["motion"],
                     "headline": scene.get("headline", ""),

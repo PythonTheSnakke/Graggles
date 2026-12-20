@@ -78,37 +78,36 @@ def kurz_prompt(topic_line: str, avoid: list[str]) -> str:
         "scenes": [
             {
                 "scene": 1,
-                "narration": "Spoken narration for this scene.",
-                "headline": "ONE TO FOUR WORDS",
-                "icon": "atom",
-                "secondary_icons": ["star"],
+                "narration": "One punchy spoken sentence for this 4-second visual beat.",
+                "headline": "ONE TO THREE WORDS",
                 "palette": "deep_space",
                 "motion": "zoom_in",
+                "svg_layers": "<circle cx=\"0\" cy=\"0\" r=\"160\" fill=\"#ff5d8f\"/><circle cx=\"0\" cy=\"0\" r=\"90\" fill=\"#ffd23f\"/>"
             }
         ],
     }
-    return f"""Write a fast-paced educational short-video script for a flat-vector animated explainer channel.
+    return f"""Write a fast-paced educational short-video script AND custom flat-vector SVG illustrations in the iconic Kurzgesagt style.
 
 TOPIC: {topic_line}
 Already covered recently (do NOT repeat): {json.dumps(avoid[-40:])}
 
-STRUCTURE
-- Exactly 6 or 7 scenes.
-- Scene 1 is a hook of fewer than 14 words: a surprising claim, a weird question, or a "wait, what?" fact.
-- Middle scenes each build the idea with one concrete image, number, or comparison. Write 3 to 4 full sentences per scene (strictly 40 to 50 words per scene so the 6-7 scenes easily total 250-280 words).
-- The last scene lands a punchy payoff and loops back to the hook so the video feels replayable.
-- TOTAL narration across all scenes must be {TARGET_LOW}-{TARGET_HIGH} words (hard limits {HARD_MIN_WORDS}-{HARD_MAX_WORDS}). Count carefully. The voice reads at fast viral pace, so this word count produces about 64 to 85 seconds of audio.
+STRUCTURE & PACING (14 to 18 rapid visual beats):
+- Break the video into 14 to 18 short, rapid visual beats (1 beat = 1 to 2 short spoken sentences, lasting ~3.5 to 5 seconds each).
+- Scene 1 is a hook of fewer than 12 words: a surprising claim, weird question, or "wait, what?" fact.
+- Middle beats each escalate the explanation with concrete numbers, comparisons, or visual metaphors. Aim for 14 to 20 spoken words per beat.
+- The final beat lands a punchy payoff and loops back to the hook.
+- TOTAL narration across all beats must be {TARGET_LOW}-{TARGET_HIGH} words (hard limits {HARD_MIN_WORDS}-{HARD_MAX_WORDS}). Count carefully.
 - Every claim must be factually correct and specific.
 
 {HUMAN_RULES}
 
-VISUAL FIELDS (for the renderer)
-- headline: 1 to 4 words, punchy on-screen label.
-- icon: one of {KURZ_ICONS}
-- secondary_icons: 0 to 2 items from the same icon list, different from icon.
-- palette: one of {list(PALETTES)}
-- motion: one of {MOTIONS}
-- Vary icons, palettes, and motions across scenes.
+CUSTOM KURZGESAGT VECTOR ART (`svg_layers` per beat):
+- For EVERY beat, write custom, rich flat-vector SVG markup inside `svg_layers` that directly illustrates what is being said in that exact sentence!
+- Coordinate system: centered at (0, 0), safe drawing box from -360 to +360 in X and -420 to +420 in Y.
+- Use clean geometric shapes (<circle>, <ellipse>, <rect>, <polygon>, <path>, <line>, <g>) with bold flat fills, crisp thick strokes, layered depth, glowing halos, stars/particles, scale comparisons, or cute geometric Kurzgesagt-style birds/planets/atoms/charts.
+- Use vibrant Kurzgesagt colors (#ff5d8f, #43d9ff, #ffd23f, #06d6a0, #ff9f1c, #f4f1ff, #7209b7).
+- Keep `svg_layers` self-contained valid SVG elements (no <svg> wrapper tag, no <script>, no external URLs, no <text> tags inside `svg_layers`).
+- Also provide `headline` (1 to 3 uppercase words summarizing the beat), `palette` (one of {list(PALETTES)}), and `motion` (one of {MOTIONS}).
 
 Also return title (max 80 characters), description (max 300 characters), and 5 to 8 hashtags including #shorts.
 
@@ -198,7 +197,8 @@ def validate(data, style: str):
     tags = tags[:8]
 
     scenes_in = data.get("scenes")
-    if not isinstance(scenes_in, list) or not 6 <= len(scenes_in) <= 7:
+    min_sc, max_sc = (12, 20) if style == "kurzgesagt" else (6, 7)
+    if not isinstance(scenes_in, list) or not min_sc <= len(scenes_in) <= max_sc:
         got = len(scenes_in) if isinstance(scenes_in, list) else "none"
         errors.append(f"'scenes' must be a list of 6 or 7 items (got {got}).")
         return None, errors
@@ -222,7 +222,7 @@ def validate(data, style: str):
 
         if style == "kurzgesagt":
             narration = clean_text(sc.get("narration"))
-            if word_count(narration) < 8:
+            if word_count(narration) < 5:
                 errors.append(f"Scene {i + 1} narration is missing or too short.")
             headline = " ".join(clean_text(sc.get("headline")).split()[:4]) or "WATCH THIS"
             icon = sc.get("icon") if sc.get("icon") in KURZ_ICONS else KURZ_ICONS[(i * 3) % len(KURZ_ICONS)]
@@ -234,7 +234,7 @@ def validate(data, style: str):
             all_text.append(narration)
             scenes_out.append({
                 "scene": i + 1, "narration": narration, "headline": headline, "icon": icon,
-                "secondary_icons": secondary, "palette": palette, "motion": motion,
+                "secondary_icons": secondary, "palette": palette, "motion": motion, "svg_layers": str(sc.get("svg_layers") or "").strip(),
             })
         else:
             lines_in = sc.get("lines")
