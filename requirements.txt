@@ -1,0 +1,8 @@
+# Install CPU-only torch first (keeps the install small):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+requests>=2.31
+numpy>=1.26
+soundfile>=0.12
+kokoro>=0.9.4
+misaki[en]>=0.9.4
+playwright>=1.44
