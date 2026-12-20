@@ -233,7 +233,7 @@ def validate(data, style: str):
             total_words += word_count(narration)
             all_text.append(narration)
             scenes_out.append({
-                "scene": i + 1, "narration": narration, "headline": headline, "icon": icon,
+                "scene": i + 1, "narration": narration, "headline": headline, "icon": icon, "svg_layers": str(sc.get("svg_layers") or "").strip(),
                 "secondary_icons": secondary, "palette": palette, "motion": motion, "svg_layers": str(sc.get("svg_layers") or "").strip(), "svg_layers": str(sc.get("svg_layers") or "").strip(),
             })
         else:
