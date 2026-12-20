@@ -200,7 +200,7 @@ def validate(data, style: str):
     min_sc, max_sc = (12, 20) if style == "kurzgesagt" else (6, 7)
     if not isinstance(scenes_in, list) or not min_sc <= len(scenes_in) <= max_sc:
         got = len(scenes_in) if isinstance(scenes_in, list) else "none"
-        errors.append(f"'scenes' must be a list of 6 or 7 items (got {got}).")
+        errors.append(f"'scenes' must be a list of {min_sc} to {max_sc} items (got {got}).")
         return None, errors
 
     cast: list[str] = []
