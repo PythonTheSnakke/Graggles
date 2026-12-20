@@ -22,8 +22,8 @@ API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
 MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-helium", "gemini-3.8-flash"]
 MAX_ATTEMPTS = 5
 # At Kokoro speed 1.22 this lands the audio between roughly 64 and 85 seconds.
-HARD_MIN_WORDS, HARD_MAX_WORDS = 235, 275
-TARGET_LOW, TARGET_HIGH = 245, 265
+HARD_MIN_WORDS, HARD_MAX_WORDS = 220, 300
+TARGET_LOW, TARGET_HIGH = 250, 280
 
 BANNED = [
     "delve", "delves", "delving", "tapestry", "testament", "realm", "unleash",
@@ -95,7 +95,7 @@ Already covered recently (do NOT repeat): {json.dumps(avoid[-40:])}
 STRUCTURE
 - Exactly 6 or 7 scenes.
 - Scene 1 is a hook of fewer than 14 words: a surprising claim, a weird question, or a "wait, what?" fact.
-- Middle scenes each build the idea with one concrete image, number, or comparison. Aim for 32 to 45 words per scene.
+- Middle scenes each build the idea with one concrete image, number, or comparison. Write 3 to 4 full sentences per scene (strictly 40 to 50 words per scene so the 6-7 scenes easily total 250-280 words).
 - The last scene lands a punchy payoff and loops back to the hook so the video feels replayable.
 - TOTAL narration across all scenes must be {TARGET_LOW}-{TARGET_HIGH} words (hard limits {HARD_MIN_WORDS}-{HARD_MAX_WORDS}). Count carefully. The voice reads at fast viral pace, so this word count produces about 64 to 85 seconds of audio.
 - Every claim must be factually correct and specific.
@@ -148,7 +148,7 @@ RECURRING CAST (pick 2 or 3; keep their personalities consistent):
 STRUCTURE
 - Exactly 6 or 7 scenes. Scene 1 opens mid-drama with a hook line that makes people stay.
 - Escalate: each scene raises the stakes or adds a twist. The final scene lands a funny or shocking payoff that makes people replay.
-- Every scene has 2 to 5 lines of dialogue (about 32 to 45 spoken words per scene). Each line is assigned to exactly one speaker from the cast. Lines are 3 to 25 words.
+- Every scene has 2 to 5 lines of dialogue (write 4 to 5 punchy back-and-forth lines totaling 40 to 50 spoken words per scene so all scenes combined hit 250-280 words). Each line is assigned to exactly one speaker from the cast. Lines are 3 to 25 words.
 - Characters talk to each other like real friends: interruptions, teasing, half-finished thoughts.
 - TOTAL spoken words across ALL lines must be {TARGET_LOW}-{TARGET_HIGH} (hard limits {HARD_MIN_WORDS}-{HARD_MAX_WORDS}). Count carefully. The voices read at fast viral pace, so this word count produces about 64 to 85 seconds of audio.
 - Keep it brand-safe: no profanity, no slurs, no violence.
