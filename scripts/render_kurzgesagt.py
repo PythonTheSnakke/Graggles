@@ -102,11 +102,7 @@ window.renderFrame=function(t,p){
   const pop=easeOutBack(clamp(t/0.6,0,1)),bob=Math.sin(t*2.0)*12,rot=Math.sin(t*1.1)*2.5;
   const iconFn=ICONS[S.icon]||ICONS.question;
   const art=(S.svg&&S.svg.length>20)?S.svg:`<g transform="scale(2.8)">${iconFn(t,P)}</g>`;
-  try {
-    $("hero").innerHTML=`<circle cx="540" cy="800" r="${390*pop}" fill="${P.light}" opacity=".06"/><circle cx="540" cy="800" r="${280*pop}" fill="${P.a2}" opacity=".08"/><g transform="translate(540 ${800+bob}) rotate(${rot}) scale(${Math.max(pop,0.001)})">${art}</g>`;
-  } catch(e) {
-    $("hero").innerHTML=`<g transform="translate(540 ${820+bob}) scale(2.8)">${iconFn(t,P)}</g>`;
-  }
+  $("hero").innerHTML=`<circle cx="540" cy="800" r="${390*pop}" fill="${P.light}" opacity=".06"/><circle cx="540" cy="800" r="${280*pop}" fill="${P.a2}" opacity=".08"/><g transform="translate(540 ${800+bob}) rotate(${rot}) scale(${Math.max(pop,0.001)})">${art}</g>`;
   let orb="";
   S.secondary.slice(0,2).forEach((name,k)=>{
     const fn=ICONS[name];if(!fn)return;
@@ -189,7 +185,7 @@ def main() -> None:
             fail(f"Could not launch Chromium (run 'playwright install --with-deps chromium'): {exc}")
         try:
             page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
-            page.set_content(HTML)
+            page.set_content(HTML, wait_until="domcontentloaded")
             page.wait_for_function("window.__ready === true", timeout=30000)
             page.evaluate("document.fonts.ready")
 
