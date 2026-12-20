@@ -19,7 +19,7 @@ from common import (
 )
 
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
-MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-helium", "gemini-3.8-flash"]
+MODEL_FALLBACKSS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 MAX_ATTEMPTS = 5
 # At Kokoro speed 1.22 this lands the audio between roughly 64 and 85 seconds.
 HARD_MIN_WORDS, HARD_MAX_WORDS = 220, 300
@@ -234,7 +234,7 @@ def validate(data, style: str):
             all_text.append(narration)
             scenes_out.append({
                 "scene": i + 1, "narration": narration, "headline": headline, "icon": icon,
-                "secondary_icons": secondary, "palette": palette, "motion": motion, "svg_layers": str(sc.get("svg_layers") or "").strip(),
+                "secondary_icons": secondary, "palette": palette, "motion": motion, "svg_layers": str(sc.get("svg_layers") or "").strip(), "svg_layers": str(sc.get("svg_layers") or "").strip(),
             })
         else:
             lines_in = sc.get("lines")
