@@ -1,9 +1,9 @@
-import re
 #!/usr/bin/env python3
 """Flat-vector explainer renderer: SVG scenes driven frame-by-frame in headless Chromium, piped to FFmpeg."""
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import traceback
@@ -100,9 +100,13 @@ window.renderFrame=function(t,p){
   $("shapes").innerHTML=S.shapes.map(sh=>shapeSvg(sh,t,P)).join('');
   $("waves").innerHTML=`<path d="${wavePath(1720,18,0.006,t*0.8)}" fill="${mix(P.bg1,'#000000',0.35)}"/><path d="${wavePath(1790,14,0.008,t*1.1+2)}" fill="${mix(P.bg2,'#000000',0.45)}"/>`;
   const pop=easeOutBack(clamp(t/0.7,0,1)),bob=Math.sin(t*1.6)*14,rot=Math.sin(t*0.9)*3;
-  const iconFn=ICONS[S.icon]||ICONS.question; const art=S.svg&&S.svg.length>40?S.svg:`<g transform="scale(2.8)">${art}</g>`; } catch(e) { $("hero").innerHTML=`<g transform="translate(540 ${820+bob}) scale(2.8)">${iconFn(t,P)}</g>`; }const art=S.svg&&S.svg.length>20?S.svg:`<g transform="scale(2.8)">${art}</g>`; } catch(e) { $("hero").innerHTML=`<g transform="translate(540 ${820+bob}) scale(2.8)">${iconFn(t,P)}</g>`; }
-  const art=S.svg&&S.svg.length>20?S.svg:`<g transform="scale(2.8)">${art}</g>`; } catch(e) { $("hero").innerHTML=`<g transform="translate(540 ${820+bob}) scale(2.8)">${iconFn(t,P)}</g>`; }
-  try { $("hero").innerHTML=`<circle cx="540" cy="800" r="${390*pop}" fill="${P.light}" opacity=".06"/><circle cx="540" cy="800" r="${280*pop}" fill="${P.a2}" opacity=".08"/><g transform="translate(540 ${800+bob}) rotate(${rot}) scale(${Math.max(pop,0.001)})">${art}</g>`; } catch(e) { $("hero").innerHTML=`<g transform="translate(540 ${820+bob}) scale(2.8)">${iconFn(t,P)}</g>`; }
+  const iconFn=ICONS[S.icon]||ICONS.question;
+  const art=(S.svg&&S.svg.length>20)?S.svg:`<g transform="scale(2.8)">${iconFn(t,P)}</g>`;
+  try {
+    $("hero").innerHTML=`<circle cx="540" cy="800" r="${390*pop}" fill="${P.light}" opacity=".06"/><circle cx="540" cy="800" r="${280*pop}" fill="${P.a2}" opacity=".08"/><g transform="translate(540 ${800+bob}) rotate(${rot}) scale(${Math.max(pop,0.001)})">${art}</g>`;
+  } catch(e) {
+    $("hero").innerHTML=`<g transform="translate(540 ${820+bob}) scale(2.8)">${iconFn(t,P)}</g>`;
+  }
   let orb='';
   S.secondary.slice(0,2).forEach((name,k)=>{
     const fn=ICONS[name];if(!fn)return;
@@ -194,7 +198,7 @@ def main() -> None:
                 n_frames = max(1, f1 - f0)
                 cfg = {
                     "pal": PALETTES[scene["palette"]],
-                    "icon": scene["icon"], "svg": clean_svg(scene.get("svg_layers", "")), "svg": clean_svg(scene.get("svg_layers", "")), "svg": clean_svg(scene.get("svg_layers", "")),
+                    "icon": scene["icon"], "svg": clean_svg(scene.get("svg_layers", "")), "svg": clean_svg(scene.get("svg_layers", "")),
                     "secondary": scene.get("secondary_icons", []),
                     "motion": scene["motion"],
                     "headline": scene.get("headline", ""),
