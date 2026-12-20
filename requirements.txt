@@ -1,6 +1,6 @@
 torch==2.5.1
 # Install CPU-only torch first (keeps the install small):
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
 requests>=2.31
 numpy>=1.26
 soundfile>=0.12
