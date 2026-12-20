@@ -7,3 +7,4 @@ soundfile>=0.12
 kokoro>=0.9.4
 misaki[en]>=0.9.4
 playwright>=1.44
+Pillow>=10.0.0
