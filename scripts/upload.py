@@ -18,9 +18,9 @@ def upload_youtube(meta):
 
     creds = Credentials(
         token=None, refresh_token=rtok,
-        token_uri="https://googleapis.com",
+        token_uri="https://googleapis.com/token",
         client_id=cid, client_secret=csec,
-        scopes=["https://googleapis.com"],
+        scopes=["https://googleapis.com/auth/youtube.upload"],
     )
     yt = build("youtube", "v3", credentials=creds)
     title = meta["title"][:90]
@@ -45,7 +45,7 @@ def upload_youtube(meta):
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
-    print(f"[upload] YouTube live: https://youtube.com{resp['id']}", flush=True)
+    print(f"[upload] YouTube live: https://youtube.com/shorts/{resp['id']}", flush=True)
 
 def upload_tiktok():
     tok = os.environ.get("TIKTOK_ACCESS_TOKEN", "").strip()
@@ -54,7 +54,7 @@ def upload_tiktok():
         return
     sz = VIDEO_PATH.stat().st_size
     r = requests.post(
-        "https://tiktokapis.com",
+        "https://tiktokapis.com/v2/post/publish/inbox/video/init/",
         headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"},
         json={"source_info": {"source": "FILE_UPLOAD", "video_size": sz, "chunk_size": sz, "total_chunk_count": 1}},
         timeout=60,
