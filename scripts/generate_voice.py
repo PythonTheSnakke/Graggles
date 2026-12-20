@@ -220,7 +220,7 @@ def main() -> None:
         fail(f"Voiceover is {total:.1f}s; it must be strictly over 60s.")
     if total > MAX_SECONDS:
         fail(
-            f"Voiceover is {total:.1f}s, above the 90s limit. "
+            f"Voiceover is {total:.1f}s, above the 150s limit. "
             "Re-run generate_script.py to get a script with a lower word count."
         )
     if not EXPECTED_RANGE[0] <= total <= EXPECTED_RANGE[1]:

@@ -22,7 +22,7 @@ API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
 MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 MAX_ATTEMPTS = 5
 # At Kokoro speed 1.22 this lands the audio between roughly 64 and 85 seconds.
-HARD_MIN_WORDS, HARD_MAX_WORDS = 215, 340
+HARD_MIN_WORDS, HARD_MAX_WORDS = 215, 295
 TARGET_LOW, TARGET_HIGH = 250, 280
 
 BANNED = [
