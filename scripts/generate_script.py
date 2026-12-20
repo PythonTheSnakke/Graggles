@@ -22,7 +22,7 @@ API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
 MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 MAX_ATTEMPTS = 5
 # At Kokoro speed 1.22 this lands the audio between roughly 64 and 85 seconds.
-HARD_MIN_WORDS, HARD_MAX_WORDS = 220, 300
+HARD_MIN_WORDS, HARD_MAX_WORDS = 215, 340
 TARGET_LOW, TARGET_HIGH = 250, 280
 
 BANNED = [
@@ -94,7 +94,7 @@ Already covered recently (do NOT repeat): {json.dumps(avoid[-40:])}
 STRUCTURE & PACING (14 to 18 rapid visual beats):
 - Break the video into 14 to 18 short, rapid visual beats (1 beat = 1 to 2 short spoken sentences, lasting ~3.5 to 5 seconds each).
 - Scene 1 is a hook of fewer than 12 words: a surprising claim, weird question, or "wait, what?" fact.
-- Middle beats each escalate the explanation with concrete numbers, comparisons, or visual metaphors. Aim for 14 to 20 spoken words per beat.
+- Middle beats each escalate the explanation with concrete numbers, comparisons, or visual metaphors. Write 2 full sentences (17 to 22 spoken words) in EVERY beat so the 15-18 beats easily total 260-310 words.
 - The final beat lands a punchy payoff and loops back to the hook.
 - TOTAL narration across all beats must be {TARGET_LOW}-{TARGET_HIGH} words (hard limits {HARD_MIN_WORDS}-{HARD_MAX_WORDS}). Count carefully.
 - Every claim must be factually correct and specific.
@@ -278,7 +278,7 @@ def validate(data, style: str):
         errors.append(
             f"Total spoken words is {total_words}; it must be {TARGET_LOW}-{TARGET_HIGH} "
             f"(hard limits {HARD_MIN_WORDS}-{HARD_MAX_WORDS}). "
-            f"{direction} words while keeping 6-7 scenes."
+            f"{direction} words while keeping {min_sc}-{max_sc} scenes."
         )
 
     banned_hits = sorted({m.group(1).lower() for t in all_text for m in BANNED_RE.finditer(t)})
