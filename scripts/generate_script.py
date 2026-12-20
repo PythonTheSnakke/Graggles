@@ -19,7 +19,7 @@ from common import (
 )
 
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
-MODEL_FALLBACKS = ["gemini-3.8-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"]
+MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-helium", "gemini-3.8-flash"]
 MAX_ATTEMPTS = 5
 # At Kokoro speed 1.22 this lands the audio between roughly 64 and 85 seconds.
 HARD_MIN_WORDS, HARD_MAX_WORDS = 235, 275
@@ -330,7 +330,6 @@ def call_gemini(api_key: str, user_prompt: str, temperature: float) -> str:
             "topP": 0.95,
             "maxOutputTokens": 8192,
             "responseMimeType": "application/json",
-            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
     headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
