@@ -99,7 +99,7 @@ window.renderFrame=function(t,p){
   $("stars").innerHTML=S.stars.map(s=>`<circle cx="${s.x}" cy="${s.y}" r="${s.s}" fill="${P.light}" opacity="${.25+.45*Math.abs(Math.sin(t*1.5+s.ph))}"/>`).join('');
   $("shapes").innerHTML=S.shapes.map(sh=>shapeSvg(sh,t,P)).join('');
   $("waves").innerHTML=`<path d="${wavePath(1720,18,0.006,t*0.8)}" fill="${mix(P.bg1,'#000000',0.35)}"/><path d="${wavePath(1790,14,0.008,t*1.1+2)}" fill="${mix(P.bg2,'#000000',0.45)}"/>`;
-  const pop=easeOutBack(clamp(t/0.7,0,1)),bob=Math.sin(t*1.6)*14,rot=Math.sin(t*0.9)*3;
+  const pop=easeOutBack(clamp(t/0.6,0,1)),bob=Math.sin(t*2.0)*12,rot=Math.sin(t*1.1)*2.5;
   const iconFn=ICONS[S.icon]||ICONS.question;
   const art=(S.svg&&S.svg.length>20)?S.svg:`<g transform="scale(2.8)">${iconFn(t,P)}</g>`;
   try {
@@ -107,7 +107,7 @@ window.renderFrame=function(t,p){
   } catch(e) {
     $("hero").innerHTML=`<g transform="translate(540 ${820+bob}) scale(2.8)">${iconFn(t,P)}</g>`;
   }
-  let orb='';
+  let orb="";
   S.secondary.slice(0,2).forEach((name,k)=>{
     const fn=ICONS[name];if(!fn)return;
     const a=t*0.8+k*Math.PI,pk=easeOutBack(clamp((t-0.3-0.2*k)/0.6,0,1));
