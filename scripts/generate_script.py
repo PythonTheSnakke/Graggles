@@ -19,7 +19,7 @@ from common import (
 )
 
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
-MODEL_FALLBACKS = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"]
+MODEL_FALLBACKS = ["gemini-3.8-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"]
 MAX_ATTEMPTS = 5
 # At Kokoro speed 1.22 this lands the audio between roughly 64 and 85 seconds.
 HARD_MIN_WORDS, HARD_MAX_WORDS = 235, 275
@@ -340,7 +340,7 @@ def call_gemini(api_key: str, user_prompt: str, temperature: float) -> str:
         url = f"{API_ROOT}/{model}:generateContent"
         for attempt in range(4):
             try:
-                resp = requests.post(url, headers=headers, json=body, timeout=120)
+                resp = requests.post(url, headers=headers, json=body, timeout=180)
             except requests.RequestException as exc:
                 last_error = f"{model}: network error {exc}"
                 time.sleep(2 ** attempt)
