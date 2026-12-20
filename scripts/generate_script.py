@@ -1,5 +1,6 @@
 MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 #!/usr/bin/env python3
+MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 """Generate a humanized, fast-paced short-form video script with the free Gemini API."""
 from __future__ import annotations
 
