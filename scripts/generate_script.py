@@ -1,6 +1,4 @@
-MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 #!/usr/bin/env python3
-MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 """Generate a humanized, fast-paced short-form video script with the free Gemini API."""
 from __future__ import annotations
 
@@ -21,7 +19,7 @@ from common import (
 )
 
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
-MODEL_FALLBACKSS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
+MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"]
 MAX_ATTEMPTS = 5
 # At Kokoro speed 1.22 this lands the audio between roughly 64 and 85 seconds.
 HARD_MIN_WORDS, HARD_MAX_WORDS = 220, 300
